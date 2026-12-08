@@ -1,0 +1,47 @@
+import React, { useEffect, useRef, useState } from "react";
+
+export default function PdfPage({ pdf, number, width, height, scale, visible, style }) {
+  const canvasRef = useRef(null);
+  const drawnAt = useRef(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    if (!visible || drawnAt.current === scale) return undefined;
+
+    let cancelled = false;
+    let task = null;
+    pdf
+      .getPage(number)
+      .then((page) => {
+        if (cancelled) return undefined;
+        // Draw at the screen's real pixel density so text isn't blurry on
+        // phones and high-DPI laptops. CSS then shrinks it back to size.
+        const ratio = window.devicePixelRatio || 1;
+        const viewport = page.getViewport({ scale: scale * ratio });
+        const canvas = canvasRef.current;
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        task = page.render({ canvas, viewport });
+        return task.promise.then(() => {
+          drawnAt.current = scale;
+        });
+      })
+      .catch((error) => {
+        if (!cancelled && error.name !== "RenderingCancelledException") {
+          setFailed(true);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      if (task) task.cancel();
+    };
+  }, [pdf, number, scale, visible]);
+
+  return (
+    <div className="ptk-page" style={{ width, height, ...style }} data-page={number}>
+      <canvas ref={canvasRef} style={{ width, height }} role="img" aria-label={`Page ${number}`} />
+      {failed && <span className="ptk-page-error">This page couldn&apos;t be shown.</span>}
+    </div>
+  );
+}
