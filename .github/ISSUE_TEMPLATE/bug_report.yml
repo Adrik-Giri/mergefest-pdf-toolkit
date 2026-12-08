@@ -1,0 +1,40 @@
+name: Bug report
+description: A PDF looks wrong, can't be opened, or can't be found by search.
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you see, and what did you expect to see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the demo
+        2. Search for "mess fee"
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: pdf
+    attributes:
+      label: The PDF
+      description: >-
+        Attach the PDF or link to it, but only if it's a notice already published to all students
+        or something you made up. Never attach personal documents (no-dues forms, bhawan documents,
+        grade sheets). If you can't share it, describe it: scanned or typed, how many pages,
+        which language.
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recording
+  - type: input
+    id: platform
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome on Android 15, Firefox on Windows 11, ...
+    validations:
+      required: true

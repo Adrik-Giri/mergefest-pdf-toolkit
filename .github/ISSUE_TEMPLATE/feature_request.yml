@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest something pdf-toolkit should do.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: What are you trying to do with notices or other PDFs, and what's missing or hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could pdf-toolkit help?
+      description: Your idea. A sketch or a screenshot from another app is welcome.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Anything you've tried instead?
