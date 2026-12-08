@@ -1,0 +1,46 @@
+from django.contrib import admin, messages
+
+from .extraction import index_document
+from .models import Document, Page
+
+
+class PageInline(admin.TabularInline):
+    model = Page
+    fields = ["number", "text"]
+    readonly_fields = ["number", "text"]
+    extra = 0
+    can_delete = False
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(Document)
+class DocumentAdmin(admin.ModelAdmin):
+    list_display = ["title", "page_count", "uploaded_at", "has_text"]
+    search_fields = ["title"]
+    readonly_fields = ["page_count", "uploaded_at", "indexed_at", "index_error"]
+    inlines = [PageInline]
+    actions = ["reindex"]
+
+    @admin.display(boolean=True, description="Text found")
+    def has_text(self, obj):
+        return obj.has_text
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        if "file" in form.changed_data:
+            if not index_document(obj):
+                self.message_user(
+                    request,
+                    f"Saved, but the text couldn't be read: {obj.index_error}",
+                    messages.WARNING,
+                )
+
+    @admin.action(description="Extract the text again")
+    def reindex(self, request, queryset):
+        failed = [doc.title for doc in queryset if not index_document(doc)]
+        if failed:
+            self.message_user(request, f"Failed: {', '.join(failed)}", messages.WARNING)
+        else:
+            self.message_user(request, f"Extracted text from {queryset.count()} document(s).")

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Django (local database and uploaded files)
+backend/db.sqlite3
+backend/media/
+
+# Node
+node_modules/
+viewer/dist/
+viewer/dist-demo/
+coverage/
+npm-debug.log*
+
+# Secrets and logs
+.env
+*.log
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

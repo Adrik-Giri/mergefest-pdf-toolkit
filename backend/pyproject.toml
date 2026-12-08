@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "django-pdf-toolkit"
+version = "0.1.0"
+description = "Django app that stores PDFs, pulls out their text and searches it."
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    # Omniport is on Django 4.1, so keep that working.
+    "Django>=4.1",
+    "pypdf>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pytest-django>=4.8",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Source = "https://github.com/stutijain2006/mergefest-pdf-toolkit"
+
+[tool.setuptools.packages.find]
+include = ["pdf_toolkit*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "demo.settings"
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["pdf_toolkit/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ"]
