@@ -1,0 +1,38 @@
+name: Publish demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: viewer/package-lock.json
+
+      - name: Build the demo
+        working-directory: viewer
+        run: |
+          npm ci
+          npm run build:demo -- --base "/${{ github.event.repository.name }}/"
+
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: viewer/dist-demo
+          keep_files: true # don't delete the pr-<number>/ previews
+          commit_message: "Publish demo from ${{ github.sha }}"
