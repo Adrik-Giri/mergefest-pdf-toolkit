@@ -29,7 +29,6 @@ Closes #
 - [ ] `npm test`, `npm run lint` and `npm run format` pass (if I changed `viewer/`)
 - [ ] Added or updated tests if behaviour changed
 - [ ] Any PDF I added is made up or was already published to all students
-- [ ] Checked the preview link (if I changed `viewer/`)
 
 ## AI tools used
 

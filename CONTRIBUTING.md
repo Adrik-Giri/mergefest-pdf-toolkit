@@ -4,23 +4,46 @@ What you build here is meant for the Omniport noticeboard, so think about a stud
 
 ## Setup
 
-You need Python 3.10 or newer and Node 22.13 or newer (Node 24 is easiest).
+You need Git, Python 3.10 or newer and Node 22.13 or newer (Node 24 is easiest). Check with `python --version` and `node --version`. On Linux and macOS the command may be `python3` instead of `python`; on Ubuntu you may also need `sudo apt install python3-venv`.
 
-The backend, in one terminal:
+Fork the repo on GitHub, then clone your fork:
+
+```sh
+git clone https://github.com/<your-username>/mergefest-pdf-toolkit.git
+cd mergefest-pdf-toolkit
+git remote add upstream https://github.com/stutijain2006/mergefest-pdf-toolkit.git
+```
+
+### Backend
+
+In one terminal:
 
 ```sh
 cd backend
 python -m venv .venv
-source .venv/bin/activate        # on Windows: .venv\Scripts\activate
+source .venv/bin/activate
 pip install -e ".[dev]"
 python manage.py migrate
 python manage.py add_pdfs ../samples/*.pdf
 python manage.py runserver
 ```
 
-On Windows, PowerShell doesn't expand `*.pdf`: list the files one by one, or use Git Bash. To use the Django admin at <http://127.0.0.1:8000/admin/>, run `python manage.py createsuperuser` first.
+On Windows in PowerShell, two lines are different:
 
-The viewer's demo app, in another terminal:
+```powershell
+.venv\Scripts\Activate.ps1
+python manage.py add_pdfs (Get-ChildItem ..\samples\*.pdf).FullName
+```
+
+If PowerShell says running scripts is disabled, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once and try again. In Command Prompt, activate with `.venv\Scripts\activate.bat`.
+
+`add_pdfs` should list the five sample notices. One of them says "no text found": that's the scanned sample, and it's expected (see the issue about scanned notices). Open <http://127.0.0.1:8000/api/pdf/documents/> to check the API is working.
+
+Activate the venv again whenever you open a new terminal in `backend/`. Your prompt shows `(.venv)` when it's active. To use the Django admin at <http://127.0.0.1:8000/admin/>, run `python manage.py createsuperuser` first.
+
+### Viewer
+
+The demo app, in another terminal:
 
 ```sh
 cd viewer
@@ -32,12 +55,14 @@ Then open <http://localhost:5173>. The demo gets its notices from the backend if
 
 To work on the viewer alone, you don't need the backend at all.
 
+To try it on your phone, connect the phone to the same Wi-Fi, run `npm run dev -- --host`, and open the Network address it prints (usually the one starting with 192.168). Search works there too if the backend is running.
+
 ## Checks
 
-Run these before pushing. CI runs the same ones.
+Run these before pushing. CI runs the same ones on your pull request.
 
 ```sh
-# in backend/
+# in backend/, with the venv active
 pytest
 ruff check .
 ruff format .
@@ -47,6 +72,8 @@ npm test
 npm run lint
 npm run format
 ```
+
+`ruff format .` and `npm run format` fix the formatting of your files, so commit what they change. If you changed `models.py`, run `python manage.py makemigrations` and commit the new migration too.
 
 CI also runs the backend tests on Python 3.10 with Django 4.1, the versions Omniport uses, and builds the viewer for older browsers because Omniport still builds with webpack 4. If something only works on the newest versions, it won't work in Omniport.
 
@@ -61,7 +88,19 @@ Never add no-dues forms, bhawan documents, grade sheets, or anything with a pers
 
 ## Picking an issue
 
+Issues are labelled [easy](https://github.com/stutijain2006/mergefest-pdf-toolkit/labels/easy), [medium](https://github.com/stutijain2006/mergefest-pdf-toolkit/labels/medium) and [hard](https://github.com/stutijain2006/mergefest-pdf-toolkit/labels/hard). If this is your first time here, start with an easy one.
+
 Comment on an open issue to ask for it, and wait to be assigned before starting. If the issue asks for a proposal, post your plan as a comment first and wait for a maintainer to agree.
+
+Each issue ends with "Done when", what has to work before it's merged, and "Attach", what to put in the pull request to show it.
+
+Start each issue on a new branch from an up-to-date `main`:
+
+```sh
+git checkout main
+git pull upstream main
+git checkout -b jump-to-page
+```
 
 ## Pull requests
 
@@ -70,7 +109,5 @@ Comment on an open issue to ask for it, and wait to be assigned before starting.
 - If it isn't finished yet, open it as a draft.
 - Add or update tests when you change behaviour: `backend/tests/` with pytest, `viewer/test/` with Vitest.
 - Changes to the viewer or the demo need screenshots, before and after if you changed something that was already there, and a screen recording if it involves scrolling, zooming or anything that moves. Changes to the backend need the output of the command or API call you changed.
-
-A bot comments a preview link on your pull request a few minutes after you open it. It's the demo app built from your branch with the sample notices (no backend), so check that your change shows up there.
 
 You can use AI tools, but say which ones in the pull request, and be ready to explain your code.

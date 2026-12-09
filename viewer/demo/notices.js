@@ -1,6 +1,6 @@
 // The demo reads notices from the Django app in backend/ when it's running
-// (`npm run dev` forwards /api to it). Without it, for example on GitHub
-// Pages, it falls back to the made-up notices in samples/, without search.
+// (`npm run dev` forwards /api to it). Without it, it falls back to the
+// made-up notices in samples/, without search.
 
 export async function loadNotices() {
   try {

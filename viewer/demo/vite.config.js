@@ -8,7 +8,7 @@ const here = (path) => fileURLToPath(new URL(path, import.meta.url));
 export default defineConfig({
   root: here("."),
   // The made-up notices in samples/ are served as they are, for when the
-  // Django backend isn't running (and on GitHub Pages).
+  // Django backend isn't running.
   publicDir: here("../../samples"),
   plugins: [react({ jsxRuntime: "classic" })],
   server: {
