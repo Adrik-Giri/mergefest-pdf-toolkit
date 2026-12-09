@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import React from "react";
 import { beforeEach, expect, it, vi } from "vitest";
 
@@ -19,7 +19,8 @@ it("draws the first page at the given width", async () => {
   render(<PdfThumbnail url="/notice.pdf" width={100} />);
 
   expect(await screen.findByLabelText("Page 1")).toHaveStyle({ width: "100px", height: "141px" });
-  expect(pdf.pages[0].render).toHaveBeenCalled();
+  // The canvas shows up before the page is drawn on it, so wait for the draw.
+  await waitFor(() => expect(pdf.pages[0].render).toHaveBeenCalled());
 });
 
 it("shows another page if asked", async () => {
