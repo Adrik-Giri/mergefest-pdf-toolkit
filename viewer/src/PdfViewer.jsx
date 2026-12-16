@@ -31,7 +31,16 @@ export default function PdfViewer(props) {
   return <Viewer key={props.url} {...props} />;
 }
 
-function Viewer({ url, title, fileName, initialPage = 1, onPageChange, className, style }) {
+function Viewer({
+  url,
+  title,
+  fileName,
+  initialPage = 1,
+  onPageChange,
+  theme = "auto",
+  className,
+  style,
+}) {
   const { pdf, error } = useDocument(url);
   const pageSizes = usePageSizes(pdf);
   const shownTitle = useDocumentTitle(pdf, title);
@@ -145,6 +154,7 @@ function Viewer({ url, title, fileName, initialPage = 1, onPageChange, className
     <div
       ref={viewerRef}
       className={className ? `ptk-viewer ${className}` : "ptk-viewer"}
+      data-theme={theme}
       style={style}
       role={shownTitle ? "region" : undefined}
       aria-label={shownTitle || undefined}
