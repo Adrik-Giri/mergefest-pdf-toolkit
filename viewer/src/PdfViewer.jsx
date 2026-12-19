@@ -609,8 +609,9 @@ function Viewer({
         fileName={fileName}
         onPrevious={() => scrollToPage(page - 1, { say: true })}
         onNext={() => scrollToPage(page + 1, { say: true })}
-        onZoomIn={() => handleZoom(zoomIn(displayScale))}
-        onZoomOut={() => handleZoom(zoomOut(displayScale))}
+        onGoToPage={(number) => scrollToPage(number, { say: true })}
+        onZoomIn={() => handleZoom(zoomIn(activeScale))}
+        onZoomOut={() => handleZoom(zoomOut(activeScale))}
         onToggleFullscreen={toggleFullscreen}
       />
       <div
