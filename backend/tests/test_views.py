@@ -54,7 +54,7 @@ def test_document_file(client, fee):
     assert b"".join(response.streaming_content).startswith(b"%PDF")
 
 
-# generated some names for automated testing by pytest,here inline acts as the answer keys (the expected results)
+# Expected Content Disposition header 
 @pytest.mark.parametrize(
     ("title", "expected_disposition"),
     [
