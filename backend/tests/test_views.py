@@ -54,7 +54,7 @@ def test_document_file(client, fee):
     assert b"".join(response.streaming_content).startswith(b"%PDF")
 
 
-# Expected Content Disposition header 
+# Expected Content Disposition header
 @pytest.mark.parametrize(
     ("title", "expected_disposition"),
     [
